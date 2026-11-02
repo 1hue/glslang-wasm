@@ -10,6 +10,7 @@ Needs podman only.
 | `make build-ts` | Build loader `src/index.ts`, no WASM rebuild |
 | `make test` | Run tests |
 | `make format` | Format TS with Prettier and C++ with clang-format |
+| `make audit` | Fix vulnerable deps |
 | `make sh` | Shell into container, e.g. for `npm update` |
 
 > [!NOTE]

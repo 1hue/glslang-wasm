@@ -1,5 +1,5 @@
 # Development commands in containers
-.PHONY: build build-ts test format clang-image sh clean clean-npm
+.PHONY: build build-ts test format audit clang-image sh clean clean-npm
 
 # Colors when run in terminal
 TTY := $(shell [ -t 0 ] && echo -t)
@@ -35,6 +35,10 @@ format: clang-image node_modules/.package-lock.json
 # Build clang-format image, cached after first run
 clang-image:
 	podman build -t $(CLANG_IMAGE) -f scripts/clang-format.Containerfile scripts
+
+# Fix vulnerable deps
+audit: node_modules/.package-lock.json
+	$(RUN) $(NODE) sh -c 'npm audit fix && npm audit --audit-level=moderate'
 
 # Shell into container with Debian colours
 sh:
