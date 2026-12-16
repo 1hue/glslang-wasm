@@ -6,8 +6,8 @@ set -eu
 GLSLANG_TAG=16.7.0
 GLSLANG_COMMIT=d1af4663be4afac702c852479b233a93272165b9
 # renovate: depName=KhronosGroup/SPIRV-Cross
-SPIRV_CROSS_TAG=vulkan-sdk-1.4.363.0
-SPIRV_CROSS_COMMIT=f11ba9f0b21ba8fc15153d50a2a1ae31ab1cf8f7
+SPIRV_CROSS_TAG=vulkan-sdk-1.4.370.0
+SPIRV_CROSS_COMMIT=9386697ee5848b5244ebd39009568822a9d915bb
 
 git clone --depth 1 --branch "$GLSLANG_TAG" https://github.com/KhronosGroup/glslang.git /tmp/glslang
 test "$(git -C /tmp/glslang rev-parse HEAD)" = "$GLSLANG_COMMIT"
